@@ -15,6 +15,7 @@ export interface FeedbackData {
   original: string
   corrections: Array<{ word: string; note: string }>
   upgraded: string
+  upgradedKo?: string
   followup: string
 }
 
@@ -118,7 +119,7 @@ export const AGENTS: Record<Temperament, AgentConfig> = {
     description: '정교한 논리로 당신의 프로페셔널함을 채워줄 파트너',
     firstMessage: (nickname, job) =>
       `반갑습니다, ${nickname}님. 정교한 논리로 당신의 프로페셔널함을 채워줄 파트너 아서입니다.\n\n최근 실리콘밸리의 'AI 저작권 독점 논란'에 대해 ${job}의 관점에서 어떻게 생각하시는지 영어로 들려주십시오.`,
-    upgradeLabel: "Arthur's Upgrade",
+    upgradeLabel: '아서가 추천하는 더 좋은 표현',
     theme: {
       avatarFrom: 'from-indigo-600',
       avatarTo: 'to-violet-700',
@@ -161,7 +162,7 @@ export const AGENTS: Record<Temperament, AgentConfig> = {
     description: '당신의 영어 표현을 따뜻하게 꽃피워줄 감성 파트너',
     firstMessage: (nickname) =>
       `와! 만나서 정말 반가워요, ${nickname}님! 🥰\n\n오늘 하루는 어떠셨나요? 마음속에 있는 생각들을 저에게 편하게 영어로 털어놓아 주세요. 틀려도 괜찮아요, 제가 다 알아들을 테니까요!`,
-    upgradeLabel: "Olivia's Kind Boost",
+    upgradeLabel: '올리비아가 추천하는 더 좋은 표현',
     theme: {
       avatarFrom: 'from-rose-500',
       avatarTo: 'to-pink-600',
@@ -204,7 +205,7 @@ export const AGENTS: Record<Temperament, AgentConfig> = {
     description: '하루 10분, 성실한 루틴으로 실력을 쌓아줄 페이스메이커',
     firstMessage: (nickname, job) =>
       `안녕하세요, ${nickname}님. 당신의 성실한 페이스메이커 클로이입니다.\n\n오늘 마스터할 ${job} 비즈니스 메일 패턴은 1개입니다. 부담 없이 딱 10분만 집중해서 오늘의 성공 도장을 찍어볼까요?`,
-    upgradeLabel: "Chloe's Plan Upgrade",
+    upgradeLabel: '클로이가 추천하는 더 좋은 표현',
     theme: {
       avatarFrom: 'from-emerald-600',
       avatarTo: 'to-teal-700',
@@ -247,7 +248,7 @@ export const AGENTS: Record<Temperament, AgentConfig> = {
     description: '지루한 공부 대신 즉흥 퀘스트로 실력을 폭발시켜줄 파트너',
     firstMessage: (nickname) =>
       `헤이 ${nickname}! 지루한 공부는 딱 질색이지? ⚡\n\n지금 당장 '해외 직구 물건이 파손돼서 환불받아야 하는 위기 상황'에 처했어. 3분 안에 영어로 해결하고 탈출해 봐. 퀘스트 시작한다?`,
-    upgradeLabel: "Jack's Power Move",
+    upgradeLabel: '잭이 추천하는 더 좋은 표현',
     theme: {
       avatarFrom: 'from-amber-500',
       avatarTo: 'to-orange-600',

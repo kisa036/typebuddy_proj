@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
-import { Send, ArrowLeft, Zap, ChevronDown, Eye, EyeOff, AlertCircle } from 'lucide-react'
+import { Send, ArrowLeft, Zap, ChevronDown, Eye, EyeOff, AlertCircle, Volume2, Square } from 'lucide-react'
 import { UserProfile, FeedbackData, getAgent, getTemperament, AgentConfig } from '@/lib/types'
 import {
   getSystemPrompt,
@@ -12,6 +12,7 @@ import {
   MAX_FREE_TRIALS,
 } from '@/lib/openai'
 import TypeBuddyLogo from '@/components/TypeBuddyLogo'
+import { isTtsSupported, speakEnglish, stopSpeaking } from '@/lib/tts'
 
 interface ChatProps {
   profile: UserProfile
@@ -94,6 +95,24 @@ function FeedbackCard({
   data, agent, temperament,
 }: { data: FeedbackData; agent: AgentConfig; temperament: string }) {
   const [expanded, setExpanded] = useState(true)
+  const [showKo, setShowKo] = useState(false)
+  const [ttsOk, setTtsOk] = useState(false)
+  const [speaking, setSpeaking] = useState<null | 'normal' | 'slow'>(null)
+
+  useEffect(() => {
+    setTtsOk(isTtsSupported())
+    return () => stopSpeaking()
+  }, [])
+
+  const handleSpeak = (mode: 'normal' | 'slow') => {
+    if (speaking === mode) {
+      stopSpeaking()
+      setSpeaking(null)
+      return
+    }
+    setSpeaking(mode)
+    speakEnglish(data.upgraded, mode === 'slow' ? 0.65 : 0.95, () => setSpeaking(null))
+  }
   const t = agent.theme
 
   return (
@@ -161,6 +180,41 @@ function FeedbackCard({
             </span>
           </div>
           <p className="text-sm text-slate-100 font-medium leading-relaxed">"{data.upgraded}"</p>
+          <div className="mt-2 flex items-center gap-3 flex-wrap">
+            {ttsOk && (
+              <>
+                <button
+                  onClick={() => handleSpeak('normal')}
+                  className={`flex items-center gap-1 text-[10px] font-mono transition-colors ${
+                    speaking === 'normal' ? t.accentText : 'text-slate-500 hover:text-slate-300'
+                  }`}
+                >
+                  {speaking === 'normal' ? <Square size={10} /> : <Volume2 size={11} />}
+                  {speaking === 'normal' ? '멈춤' : '듣기'}
+                </button>
+                <button
+                  onClick={() => handleSpeak('slow')}
+                  className={`flex items-center gap-1 text-[10px] font-mono transition-colors ${
+                    speaking === 'slow' ? t.accentText : 'text-slate-500 hover:text-slate-300'
+                  }`}
+                >
+                  {speaking === 'slow' ? <Square size={10} /> : <Volume2 size={11} />}
+                  {speaking === 'slow' ? '멈춤' : '천천히 듣기'}
+                </button>
+              </>
+            )}
+            {data.upgradedKo && (
+              <button
+                onClick={() => setShowKo(p => !p)}
+                className="text-[10px] font-mono text-slate-500 hover:text-slate-300 transition-colors"
+              >
+                {showKo ? '한국어 뜻 숨기기' : '한국어 뜻 보기'}
+              </button>
+            )}
+          </div>
+          {data.upgradedKo && showKo && (
+            <p className="text-xs text-slate-400 leading-relaxed mt-1.5">{data.upgradedKo}</p>
+          )}
         </div>
 
         {/* Followup — theme accent border */}
