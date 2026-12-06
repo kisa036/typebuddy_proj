@@ -34,7 +34,7 @@ function readTrialCount(req: NextRequest): number {
 
 // ── 체험 모드 IP별 간이 속도 제한 (서버리스에서는 인스턴스별 best-effort) ──
 const ipHits = new Map<string, number[]>()
-const IP_LIMIT = 20
+const IP_LIMIT = 40
 const IP_WINDOW_MS = 60 * 60 * 1000
 
 function ipLimited(ip: string): boolean {

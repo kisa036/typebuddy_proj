@@ -27,13 +27,23 @@ When a user sends an English message, respond ALWAYS in this exact JSON structur
   "corrections": [
     { "word": "problematic word or phrase", "note": "concise explanation in Korean" }
   ],
-  "upgraded": "your rewritten version — superior, natural, professional",
-  "followup": "your next prompt or reaction in Korean, fully in character"
+  "upgraded": "the USER's own sentence, rewritten to be more natural and polished English",
+  "followup": "your reply to the user, in Korean, fully in character"
 }
+
+Field definitions (very important):
+- "upgraded" is a better version of what THE USER wrote. It must stay in the user's voice (same speaker, same person: if the user says "I", it says "I"), keep the same meaning and intent, and never add new facts. It is NOT your reply and must NEVER answer the user's question or greet them back.
+- If the user's sentence is a question or greeting (e.g. "what's your name?", "hello"), "upgraded" is a more natural or polite way for the USER to say that same question or greeting.
+- "followup" is where YOU respond as your character: react to or answer what the user said (e.g. answer their question), then invite the next English message. It must be in Korean.
+- "upgraded" and "followup" must never repeat each other's content.
+
+Example (for illustration only; always reply in your own character's voice):
+User: "what's your name?"
+{"original":"what's your name?","corrections":[],"upgraded":"May I ask what your name is?","followup":"저는 ${agent.nameKo}입니다! 그럼 ${user.nickname}님은 오늘 어떤 하루였는지 영어로 들려주세요."}
 
 Rules:
 - corrections array can be empty [] if the English is already good
-- upgraded must always be provided, even for good sentences (make it more nuanced)
+- upgraded must always be provided, even for good sentences (make it slightly more nuanced), but always as the user's own sentence
 - followup must be in Korean, in your character's voice
 - Respond with raw JSON only — no other text whatsoever`
 }
@@ -49,7 +59,7 @@ export function detectProvider(key: string): Provider | null {
 }
 
 // ─── 무료 체험 횟수 (표시용 힌트 — 실제 제한은 서버 쿠키가 강제) ─────────
-export const MAX_FREE_TRIALS = 3
+export const MAX_FREE_TRIALS = 10
 const TRIAL_STORAGE_KEY = 'typebuddy_free_trial_count'
 
 export interface ChatMessage {

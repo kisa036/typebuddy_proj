@@ -246,7 +246,7 @@ export default function ChatScreen({ profile, onBack }: ChatProps) {
     const text = input.trim()
     if (!text || isLoading) return
     if (!apiKey && remainingTrials <= 0) {
-      openKeyPanel('무료 체험 3회를 모두 사용하셨습니다. 계속 대화하려면 API 키를 입력해 주세요.')
+      openKeyPanel(`무료 체험 ${MAX_FREE_TRIALS}회를 모두 사용하셨습니다. 계속 대화하려면 API 키를 입력해 주세요.`)
       return
     }
     setError(null)
@@ -286,7 +286,7 @@ export default function ChatScreen({ profile, onBack }: ChatProps) {
         setMessages(prev => prev.filter(m => m.id !== userMsgId))
         setInput(text)
         setRemainingTrials(0)
-        openKeyPanel('무료 체험 3회를 모두 사용하셨습니다. 계속 대화하려면 API 키를 입력해 주세요.')
+        openKeyPanel(`무료 체험 ${MAX_FREE_TRIALS}회를 모두 사용하셨습니다. 계속 대화하려면 API 키를 입력해 주세요.`)
         return
       }
       const msg = e instanceof Error ? e.message : '알 수 없는 오류'
