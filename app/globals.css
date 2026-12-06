@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html, body { height: 100%; overflow-x: hidden; }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #0A0F1E; }
+  ::-webkit-scrollbar-thumb { background: #1E2640; border-radius: 2px; }
+}
+
+@layer utilities {
+  /* ── NT: Indigo ── */
+  .glow-indigo {
+    box-shadow: 0 0 0 1px rgba(99,102,241,0.45), 0 0 22px rgba(99,102,241,0.2);
+  }
+  .glow-indigo-strong {
+    box-shadow: 0 0 0 2px rgba(99,102,241,0.75), 0 0 32px rgba(99,102,241,0.35);
+  }
+
+  /* ── NF: Rose ── */
+  .glow-rose {
+    box-shadow: 0 0 0 1px rgba(244,63,94,0.45), 0 0 22px rgba(244,63,94,0.2);
+  }
+  .glow-rose-strong {
+    box-shadow: 0 0 0 2px rgba(244,63,94,0.75), 0 0 32px rgba(244,63,94,0.35);
+  }
+
+  /* ── SJ: Emerald ── */
+  .glow-emerald {
+    box-shadow: 0 0 0 1px rgba(16,185,129,0.45), 0 0 22px rgba(16,185,129,0.2);
+  }
+  .glow-emerald-strong {
+    box-shadow: 0 0 0 2px rgba(16,185,129,0.75), 0 0 32px rgba(16,185,129,0.35);
+  }
+
+  /* ── SP: Amber ── */
+  .glow-amber {
+    box-shadow: 0 0 0 1px rgba(245,158,11,0.45), 0 0 22px rgba(245,158,11,0.2);
+  }
+  .glow-amber-strong {
+    box-shadow: 0 0 0 2px rgba(245,158,11,0.75), 0 0 32px rgba(245,158,11,0.35);
+  }
+
+  .text-glow-indigo { text-shadow: 0 0 20px rgba(129,140,248,0.55); }
+  .text-glow-rose   { text-shadow: 0 0 20px rgba(251,113,133,0.55); }
+  .text-glow-emerald{ text-shadow: 0 0 20px rgba(52,211,153,0.55); }
+  .text-glow-amber  { text-shadow: 0 0 20px rgba(251,191,36,0.55); }
+
+  .card-bg       { background: linear-gradient(135deg, #13192E 0%, #0F1629 100%); }
+  .agent-card-bg { background: linear-gradient(145deg, #13192E 0%, #0A0F1E 60%, #0D1428 100%); }
+}
+
+/* Typing dots */
+.typing-dots span {
+  animation: blink 1.4s infinite both;
+  display: inline-block;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0; transform: scale(0.8); }
+  40%            { opacity: 1; transform: scale(1); }
+}
+
+/* Slide + fade */
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+.animate-fade-in { animation: fadeIn  0.35s ease-out both; }
+.animate-slide-up{ animation: slideUp 0.38s ease-out both; }
