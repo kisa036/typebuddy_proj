@@ -107,12 +107,26 @@ export async function POST(req: NextRequest) {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${activeKey}`,
       },
-      body: JSON.stringify({
-        model: isNvidia ? NVIDIA_MODEL : OPENAI_MODEL,
-        messages,
-        temperature: 0.75,
-        max_tokens: 1024,
-      }),
+      body: JSON.stringify(
+        isNvidia
+          ? {
+              model: NVIDIA_MODEL,
+              messages,
+              temperature: 0.75,
+              // Nemotron 3.5 Lightning은 추론(reasoning) 토큰도 max_tokens에 포함되므로 넉넉히 둔다.
+              // 부족하면 content가 빈 문자열로 돌아온다.
+              max_tokens: 4096,
+              // JSON 모드: 추론 텍스트가 content에 섞이는 것을 억제하고 구조화 응답을 유도
+              response_format: { type: 'json_object' },
+              chat_template_kwargs: { enable_thinking: false },
+            }
+          : {
+              model: OPENAI_MODEL,
+              messages,
+              temperature: 0.75,
+              max_tokens: 1024,
+            }
+      ),
       signal: AbortSignal.timeout(55_000),
     })
 
@@ -125,6 +139,19 @@ export async function POST(req: NextRequest) {
     }
 
     const content: string = data?.choices?.[0]?.message?.content ?? ''
+
+    // 빈 응답(예: 추론에 토큰을 다 써서 content가 비어 있는 경우)은 오류로 처리하고 체험 횟수를 차감하지 않는다.
+    if (!content.trim()) {
+      const truncated = data?.choices?.[0]?.finish_reason === 'length'
+      return NextResponse.json(
+        {
+          error: truncated
+            ? 'AI 응답이 길이 제한에 걸려 비어 있습니다. 다시 시도해 주세요.'
+            : 'AI가 빈 응답을 반환했습니다. 다시 시도해 주세요.',
+        },
+        { status: 502 }
+      )
+    }
 
     if (!isTrial) {
       return NextResponse.json({ content })
